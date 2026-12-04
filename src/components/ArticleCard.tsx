@@ -3,6 +3,8 @@ import Image from 'next/image';
 import Link from 'next/link';
 import type { FC } from 'react';
 
+import styles from './ArticleCard.module.scss';
+
 interface Props {
   image: StaticImageData;
   title: string;
@@ -22,21 +24,11 @@ export const ArticleCard: FC<Props> = ({ image, title, body, buttonText, link, e
     <div className="card-body">
       <h5 className="card-title">{title}</h5>
       {typeof body !== 'undefined' && <p className="card-text">{body}</p>}
-      <div className="buttonSpacer" />
+      <div className={styles.buttonSpacer} />
       {externalLink
-        ? <a href={link} className="absoluteButton btn btn-sm btn-secondary">{buttonText}</a>
+        ? <a href={link} className={`${styles.absoluteButton} btn btn-sm btn-secondary`}>{buttonText}</a>
         : <Link href={link} className="absoluteButton btn btn-sm btn-secondary">{buttonText}</Link>
       }
     </div>
-
-    <style jsx>{`
-      .buttonSpacer {
-        height: 31px;
-      }
-      .absoluteButton {
-        position: absolute;
-        bottom: 20px;
-      }
-    `}</style>
   </div>
 );

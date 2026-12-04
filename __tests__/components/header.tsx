@@ -10,8 +10,10 @@ import { Header } from '../../src/components/Header';
 import { useScreenWidthContext } from '../../src/hooks/useScreenWidthContext';
 import * as breakpoints from '../../src/lib/breakpoints';
 
-jest.mock('../../src/hooks/useScreenWidth');
-jest.mock('../../src/hooks/useLocation');
+jest.mock('../../src/hooks/useScreenWidthContext');
+jest.mock('../../src/hooks/useScrollPositionContext', () => ({
+  useScrollPositionContext: jest.fn().mockReturnValue(0),
+}));
 
 expect.extend(toHaveNoViolations);
 
