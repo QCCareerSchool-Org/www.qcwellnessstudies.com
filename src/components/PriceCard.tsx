@@ -1,3 +1,5 @@
+'use client';
+
 import type { FC } from 'react';
 import { useId } from 'react';
 import Tab from 'react-bootstrap/Tab';
