@@ -1,5 +1,5 @@
 import type { Metadata } from 'next';
-import type { FC } from 'react';
+import type { FC, PropsWithChildren } from 'react';
 import { Suspense } from 'react';
 
 import { LayoutClient } from './layoutClient';
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
 };
 
-const RootLayout: FC<LayoutProps<'/'>> = async ({ children }) => {
+const RootLayout: FC<PropsWithChildren> = async ({ children }) => {
   const { clientIp, userValues: storedUserValues } = await getServerData();
   const userValues = storedUserValues ?? undefined;
 
