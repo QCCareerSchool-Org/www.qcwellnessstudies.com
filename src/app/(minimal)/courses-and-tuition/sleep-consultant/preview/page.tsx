@@ -29,14 +29,13 @@ import TutorImage from '@/images/tutor.jpg';
 import { fetchPrice } from '@/lib/fetchPrice';
 import { formatPrice } from '@/lib/functions';
 import { getServerData } from '@/lib/getServerData';
-import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Pediatric Sleep Consultant Course Preview',
   description: 'Preview the online Pediatric Sleep Consultant course offered by QC. Read a detailed course overview, sample some assignments, meet your tutors, and more!',
-  canonical: '/courses-and-tuition/sleep-consultant/preview',
-  noIndex: true,
-});
+  alternates: { canonical: '/courses-and-tuition/sleep-consultant/preview' },
+  robots: { index: false },
+};
 
 const courses: CourseCode[] = [ 'sl' ];
 

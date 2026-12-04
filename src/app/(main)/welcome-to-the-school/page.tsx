@@ -16,17 +16,16 @@ import { fetchEnrollment } from '@/lib/fetchEnrollment';
 import { getParam } from '@/lib/getParam';
 import { getServerData } from '@/lib/getServerData';
 import { createJwt } from '@/lib/jwt';
-import { pageMetadata } from '@/lib/pageMetadata';
 import { sendEnrollmentEmail } from '@/lib/sendEnrollmentEmail';
 import { siteUrl } from '@/lib/siteUrl';
 import { toE164 } from '@/lib/toE164';
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Welcome to the School',
   description: 'Your enrollment has been received and will be processed quickly. You will receive an email within the next business day containing login information to your online student center.',
-  canonical: '/welcome-to-the-school',
-  noIndex: true,
-});
+  alternates: { canonical: '/welcome-to-the-school' },
+  robots: { index: false },
+};
 
 const precision = 2;
 const brevoStudentListId = 22;

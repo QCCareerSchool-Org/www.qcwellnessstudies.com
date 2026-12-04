@@ -20,13 +20,12 @@ import IconFlexible from '@/images/icon-flexible.svg';
 import IconTutor from '@/images/icon-tutor.svg';
 import { getParam } from '@/lib/getParam';
 import { getServerData } from '@/lib/getServerData';
-import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Pediatric Sleep Consultant Course Preview',
   description: "If you're interested in becoming a professional sleep consultant, get a preview of QC's sleep consultant certification course here!",
-  canonical: '/courses-and-tuition/sleep-consultant/get-a-preview',
-});
+  alternates: { canonical: '/courses-and-tuition/sleep-consultant/get-a-preview' },
+};
 
 const courses = [ 'sl' ];
 

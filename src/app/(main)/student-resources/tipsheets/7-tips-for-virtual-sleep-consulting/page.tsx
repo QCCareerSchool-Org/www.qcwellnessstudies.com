@@ -11,17 +11,24 @@ import MultitaksingBusinessWomanImage from './multitasking-businesswoman-working
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: '7 Tips for Virtual Sleep Consulting',
-  description: "Parents with young children don't have a lot of spare time, especially if those children are struggling to sleep through the night. Virtual consultations with a trained sleep professional offer the perfect solution to help busy parents get the help they need.",
-  canonical: '/student-resources/tipsheets/7-tips-for-virtual-sleep-consulting',
-  image: {
-    src: HeroBackgroundImage.src,
-    alt: 'mother sitting baby on lap',
+const title = '7 Tips for Virtual Sleep Consulting';
+const description = "Parents with young children don't have a lot of spare time, especially if those children are struggling to sleep through the night. Virtual consultations with a trained sleep professional offer the perfect solution to help busy parents get the help they need.";
+const canonical = '/student-resources/tipsheets/7-tips-for-virtual-sleep-consulting';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HeroBackgroundImage.src, alt: 'mother sitting baby on lap' } ],
   },
-});
+};
 
 const VirtualSleepConsultingPage: FC = () => (
   <>

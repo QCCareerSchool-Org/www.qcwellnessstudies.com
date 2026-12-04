@@ -10,17 +10,24 @@ import SleepConsultantHomeOfficeImage from './sleep-consultant-home-office.jpg';
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'Learning & Working as a Sleep Consultant During COVID-19',
-  description: 'See how you can earn your certification and run your very own sleep consulting business safely during COVID-19',
-  canonical: '/student-resources/blog/working-during-covid',
-  image: {
-    src: HeroBackgroundImage.src,
-    alt: 'sleep consultant working remotely',
+const title = 'Learning & Working as a Sleep Consultant During COVID-19';
+const description = 'See how you can earn your certification and run your very own sleep consulting business safely during COVID-19';
+const canonical = '/student-resources/blog/working-during-covid';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HeroBackgroundImage.src, alt: 'sleep consultant working remotely' } ],
   },
-});
+};
 
 const WorkingDuringCovidPage: FC = () => (
   <>

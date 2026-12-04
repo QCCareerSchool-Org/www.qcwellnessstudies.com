@@ -11,17 +11,24 @@ import MotherPuttingBabySleepCribImage from './mother-putting-baby-sleep-crib.jp
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'Can an Online Course Prepare You for a Sleep Consultant Career?',
-  description: "If you're on the fence about choosing an online course to start your new career, we're here to help! Online learning provides students with lots of advantages. You can choose when and where you study, and how long your study sessions last.",
-  canonical: '/student-resources/blog/can-an-online-course-prepare-you-for-a-sleep-consultant-career',
-  image: {
-    src: HeroBackgroundImage.src,
-    alt: 'focused woman wearing headphone',
+const title = 'Can an Online Course Prepare You for a Sleep Consultant Career?';
+const description = "If you're on the fence about choosing an online course to start your new career, we're here to help! Online learning provides students with lots of advantages. You can choose when and where you study, and how long your study sessions last.";
+const canonical = '/student-resources/blog/can-an-online-course-prepare-you-for-a-sleep-consultant-career';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HeroBackgroundImage.src, alt: 'focused woman wearing headphone' } ],
   },
-});
+};
 
 const CanAnOnlineCoursePreparePage: FC = () => (
   <>

@@ -2,13 +2,11 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { FC } from 'react';
 
-import { pageMetadata } from '@/lib/pageMetadata';
-
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Online Caregiver Courses',
   description: "QC has 2 courses to meet your needs: Professional Caregiver and Personal Caregiver. Whether you want to become a professional caregiver, or a personal caregiver, you'll find your dream career with QC's training!",
-  canonical: '/caregiver',
-});
+  alternates: { canonical: '/caregiver' },
+};
 
 const CaregiverPage: FC = () => (
   <>

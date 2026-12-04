@@ -11,14 +11,13 @@ import BGEnrollmentImage from '@/images/bg-enrollment.jpg';
 import BGWhiteGreenLightImage from '@/images/bg-white-green-light.jpg';
 import { getServerData } from '@/lib/getServerData';
 import { getThankYouData } from '@/lib/getThankYouData';
-import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Thank You For Your Interest',
   description: 'More information about the Caregiver course',
-  canonical: '/courses-and-tuition/professional-caregiving/thank-you',
-  noIndex: true,
-});
+  alternates: { canonical: '/courses-and-tuition/professional-caregiving/thank-you' },
+  robots: { index: false },
+};
 
 const Page: FC<PageProps<'/courses-and-tuition/professional-caregiving/thank-you'>> = async props => {
   const { emailAddress, lead, jwt, recent } = await getThankYouData(await getServerData(props.searchParams));

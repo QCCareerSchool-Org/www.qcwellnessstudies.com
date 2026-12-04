@@ -10,17 +10,24 @@ import ThreeMonthOldImage from './three-month-baby-girl.jpg';
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'Seasonally Dressing a Baby for Sleep Time',
-  description: "Temperature can have a significant affect on a baby's quality and quantity of sleep. While the bedroom itself should be kept a comfortable temperature between 68°F to 70°F, you can also help a baby sleep through the night by providing appropriate sleepwear for each season.",
-  canonical: '/student-resources/tipsheets/seasonally-dressing-a-baby-for-sleep-time',
-  image: {
-    src: HeroBackgroundImage.src,
-    alt: 'Father and toddler children sitting on the floor at home at bedtime',
+const title = 'Seasonally Dressing a Baby for Sleep Time';
+const description = "Temperature can have a significant affect on a baby's quality and quantity of sleep. While the bedroom itself should be kept a comfortable temperature between 68°F to 70°F, you can also help a baby sleep through the night by providing appropriate sleepwear for each season.";
+const canonical = '/student-resources/tipsheets/seasonally-dressing-a-baby-for-sleep-time';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HeroBackgroundImage.src, alt: 'Father and toddler children sitting on the floor at home at bedtime' } ],
   },
-});
+};
 
 const SeasonallyDressingPage: FC = () => (
   <>

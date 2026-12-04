@@ -11,17 +11,24 @@ import SmilingGirlLyingOnBedImage from './smiling-baby-girl-lying-on-bed.jpg';
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'Stages of Development: How Sleep Consultants Can Help',
-  description: 'Infant sleep consultants work with babies at different stages of development. Sleep training a newborn baby can be very different to sleep training a toddler and every infant develops at a different rate.',
-  canonical: '/student-resources/blog/stages-of-development',
-  image: {
-    src: HeroBackgroundImage.src,
-    alt: 'Child sleeping in white bed',
+const title = 'Stages of Development: How Sleep Consultants Can Help';
+const description = 'Infant sleep consultants work with babies at different stages of development. Sleep training a newborn baby can be very different to sleep training a toddler and every infant develops at a different rate.';
+const canonical = '/student-resources/blog/stages-of-development';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HeroBackgroundImage.src, alt: 'Child sleeping in white bed' } ],
   },
-});
+};
 
 const StagesOfDevelopmentPage: FC = () => (
   <>

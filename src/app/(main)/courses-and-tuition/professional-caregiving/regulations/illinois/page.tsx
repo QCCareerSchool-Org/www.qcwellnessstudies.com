@@ -9,13 +9,12 @@ import styles from '../regulations.module.scss';
 import HeroBackgroundImage from '../state-hero-bg.jpg';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Professional Caregiver Regulations - By State - Illinois',
   description: 'Different states have different regulations for professional caregivers. Before you begin your training, make sure you understand the regulations in Illinois!',
-  canonical: '/courses-and-tuition/professional-caregiving/regulations/illinois',
-});
+  alternates: { canonical: '/courses-and-tuition/professional-caregiving/regulations/illinois' },
+};
 
 const RegulationsPage: FC = () => (
   <>

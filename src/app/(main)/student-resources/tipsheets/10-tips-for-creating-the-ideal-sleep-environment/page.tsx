@@ -12,17 +12,24 @@ import ReadingStoryImage from './reading-interesting-story-my-mom.jpg';
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: '10 Tips for Creating the Ideal Sleep Environment',
-  description: "A suitable sleep environment is essential to help babies and young children get a good night's rest. Follow these universal tips to create healthy sleep environments for babies and infants.",
-  canonical: '/student-resources/tipsheets/10-tips-for-creating-the-ideal-sleep-environment',
-  image: {
-    src: GirlReadingBookBedImage.src,
-    alt: 'little girl reading in bed',
+const title = '10 Tips for Creating the Ideal Sleep Environment';
+const description = "A suitable sleep environment is essential to help babies and young children get a good night's rest. Follow these universal tips to create healthy sleep environments for babies and infants.";
+const canonical = '/student-resources/tipsheets/10-tips-for-creating-the-ideal-sleep-environment';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: GirlReadingBookBedImage.src, alt: 'little girl reading in bed' } ],
   },
-});
+};
 
 const IdealSleepEnvironmentPage: FC = () => (
   <>

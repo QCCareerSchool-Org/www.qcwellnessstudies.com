@@ -13,17 +13,24 @@ import { BackgroundImage } from '@/components/BackgroundImage';
 import { CardColumn } from '@/components/CardColumn';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
 import HeroBackgroundImage from '@/images/home-hero-bg.jpg';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'QC Student Resources',
-  description: 'As a student of QC Wellness Studies, you have countless resources to help you succeed in your Sleep Consulting course. Read the featured articles and tipsheets in this page for up-to-date advice for sleep consultants.',
-  canonical: '/student-resources',
-  image: {
-    src: HowToBecomeVirtualConsultantImage.src,
-    alt: 'online family gathering',
+const title = 'QC Student Resources';
+const description = 'As a student of QC Wellness Studies, you have countless resources to help you succeed in your Sleep Consulting course. Read the featured articles and tipsheets in this page for up-to-date advice for sleep consultants.';
+const canonical = '/student-resources';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HowToBecomeVirtualConsultantImage.src, alt: 'online family gathering' } ],
   },
-});
+};
 
 const StudentResourcesPage: FC = () => (
   <>

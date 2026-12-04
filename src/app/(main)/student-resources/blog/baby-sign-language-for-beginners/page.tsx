@@ -11,17 +11,24 @@ import HeroBackgroundImage from './hero-bg.jpg';
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'Baby Sign Language for Beginners: When (and How) to Start',
-  description: 'Baby sign language can prove to be a useful tool to recommend to your clients!',
-  canonical: '/student-resources/blog/baby-sign-language-for-beginners',
-  image: {
-    src: HeroBackgroundImage.src,
-    alt: 'baby sign language',
+const title = 'Baby Sign Language for Beginners: When (and How) to Start';
+const description = 'Baby sign language can prove to be a useful tool to recommend to your clients!';
+const canonical = '/student-resources/blog/baby-sign-language-for-beginners';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HeroBackgroundImage.src, alt: 'baby sign language' } ],
   },
-});
+};
 
 const BabySignLanguagePage: FC = () => (
   <>

@@ -27,16 +27,15 @@ import IconFlexible from '@/images/icon-flexible.svg';
 import TutorTammyImage from '@/images/tutor-tammy.jpg';
 import { fetchPrice } from '@/lib/fetchPrice';
 import { getServerData } from '@/lib/getServerData';
-import { pageMetadata } from '@/lib/pageMetadata';
 
 const doubleGuarantee = false;
 const courses: CourseCode[] = [ 'ap' ];
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Aging in Place Course',
   description: 'Become a professional Aging in Place Designer with QC\'s interactive online course. Study at your own pace and learn to launch your own business!',
-  canonical: '/courses-and-tuition/aging-in-place',
-});
+  alternates: { canonical: '/courses-and-tuition/aging-in-place' },
+};
 
 const Page: FC = async () => {
   const { countryCode, provinceCode } = await getServerData();

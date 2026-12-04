@@ -30,16 +30,15 @@ import TutorImage from '@/images/tutor.jpg';
 import { fetchPrice } from '@/lib/fetchPrice';
 import { formatPrice } from '@/lib/functions';
 import { getServerData } from '@/lib/getServerData';
-import { pageMetadata } from '@/lib/pageMetadata';
 
 const courses: CourseCode[] = [ 'fc' ];
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Professional Caregiver Course Preview',
   description: 'Preview the online professional caregiver course offered by QC. Read a detailed course overview, sample some assignments, meet your tutors, and more!',
-  canonical: '/courses-and-tuition/professional-caregiving/preview',
-  noIndex: true,
-});
+  alternates: { canonical: '/courses-and-tuition/professional-caregiving/preview' },
+  robots: { index: false },
+};
 
 const Page: FC = async () => {
   const { countryCode, provinceCode } = await getServerData();

@@ -2,13 +2,12 @@ import type { Metadata } from 'next';
 import type { FC } from 'react';
 
 import { PrintLink } from '../printLink';
-import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: "QC Wellness Studies's comprehensive privacy policy",
-  canonical: '/terms',
-});
+  alternates: { canonical: '/terms' },
+};
 
 const Page: FC = () => (
   <>

@@ -4,6 +4,7 @@ import { Suspense } from 'react';
 
 import { LayoutClient } from './layoutClient';
 import { getServerData } from '@/lib/getServerData';
+import { openGraphDefaults, twitterDefaults } from '@/lib/metadataDefaults';
 import { siteUrl } from '@/lib/siteUrl';
 import { Provider } from '@/providers';
 import { Bing } from '@/scripts/bing';
@@ -19,6 +20,11 @@ import '../styles/app.scss';
 export const metadata: Metadata = {
   title: { default: 'QC Wellness Studies', template: '%s - QC Wellness Studies' },
   metadataBase: new URL(siteUrl),
+  openGraph: {
+    ...openGraphDefaults,
+    images: [ { url: '/placeholder.png', alt: 'the QC Wellness Studies logo' } ],
+  },
+  twitter: twitterDefaults,
 };
 
 const RootLayout: FC<PropsWithChildren> = async ({ children }) => {

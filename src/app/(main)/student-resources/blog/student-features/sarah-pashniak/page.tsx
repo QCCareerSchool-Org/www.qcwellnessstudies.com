@@ -11,17 +11,24 @@ import OfficeImage from './sarah-pashniak-office.jpg';
 import { Back } from '../../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'Student Feature - Sarah Pashniak',
-  description: 'QC graduate, Sarah Pashniak, discusses her sleep consultant journey, her passion about sleep, how QC fine-tuned her skills as a professional, and more!',
-  canonical: '/student-resources/blog/student-features/sarah-pashniak',
-  image: {
-    src: SarahPashniakImage.src,
-    alt: 'Sarah Pashniak Office',
+const title = 'Student Feature - Sarah Pashniak';
+const description = 'QC graduate, Sarah Pashniak, discusses her sleep consultant journey, her passion about sleep, how QC fine-tuned her skills as a professional, and more!';
+const canonical = '/student-resources/blog/student-features/sarah-pashniak';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: SarahPashniakImage.src, alt: 'Sarah Pashniak Office' } ],
   },
-});
+};
 
 const SarahPashniakPage: FC = () => (
   <>

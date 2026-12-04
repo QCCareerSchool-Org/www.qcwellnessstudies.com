@@ -13,18 +13,25 @@ import DesignLogo from '@/images/logo-design.svg';
 import EventLogo from '@/images/logo-event.svg';
 import MakeupLogo from '@/images/logo-makeup.svg';
 import PetLogo from '@/images/logo-pet.svg';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults, twitterDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'About QC',
-  description: "QC Wellness Studies is a faculty of QC Career School. With over 35 years in distance education and an A+ rating from the BBB, you're enrolling in a school you can trust!",
-  canonical: '/about',
-  image: {
-    src: ThumbnailImage.src,
-    alt: 'hands resting on a laptop on a desk with a phone, coffee, and sunglasses',
+const title = 'About QC';
+const description = "QC Wellness Studies is a faculty of QC Career School. With over 35 years in distance education and an A+ rating from the BBB, you're enrolling in a school you can trust!";
+const canonical = '/about';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: ThumbnailImage.src, alt: 'hands resting on a laptop on a desk with a phone, coffee, and sunglasses' } ],
   },
-  twitterCardType: 'summary_large_image',
-});
+  twitter: { ...twitterDefaults, card: 'summary_large_image' },
+};
 
 const AboutPage: FC = () => (
   <>

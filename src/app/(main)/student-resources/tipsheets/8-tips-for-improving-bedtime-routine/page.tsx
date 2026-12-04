@@ -10,17 +10,24 @@ import MotherKidTabletImage from './mother-kid-play-tablet-computer-nursery.jpg'
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: '8 Tips for Improving the Bedtime Routine',
-  description: 'The bedtime routine should prepare an infant or child for sleep. The following tips can help you develop an effective routine to encourage a good sleep and a positive experience for everyone.',
-  canonical: '/student-resources/tipsheets/8-tips-for-improving-bedtime-routine',
-  image: {
-    src: HeroBackgroundImage.src,
-    alt: 'a mother feeding her baby a milk bottle',
+const title = '8 Tips for Improving the Bedtime Routine';
+const description = 'The bedtime routine should prepare an infant or child for sleep. The following tips can help you develop an effective routine to encourage a good sleep and a positive experience for everyone.';
+const canonical = '/student-resources/tipsheets/8-tips-for-improving-bedtime-routine';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HeroBackgroundImage.src, alt: 'a mother feeding her baby a milk bottle' } ],
   },
-});
+};
 
 const BedtimeRoutinePage: FC = () => (
   <>

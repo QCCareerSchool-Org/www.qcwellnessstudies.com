@@ -15,17 +15,16 @@ import IconComprehensive from '@/images/icon-comprehensive.svg';
 import FCGPCertificationImage from '@/images/icon-fcgp.png';
 import IconFlexible from '@/images/icon-flexible.svg';
 import { getParam } from '@/lib/getParam';
-import { pageMetadata } from '@/lib/pageMetadata';
 
 const brevoListId = 24;
 const brevoEmailTemplateId = 59;
 const courses = [ 'fc' ];
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Get a Caregiver Course Preview',
   description: 'If you\'re interested in becoming a caregiver, get a preview of QC\'s Caregiver certifiation course here!',
-  canonical: '/courses-and-tuition/professional-caregiving/get-a-preview',
-});
+  alternates: { canonical: '/courses-and-tuition/professional-caregiving/get-a-preview' },
+};
 
 const Page: FC<PageProps<'/courses-and-tuition/professional-caregiving/get-a-preview'>> = async props => {
   const searchParams = await props.searchParams;

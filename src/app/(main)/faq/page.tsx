@@ -6,13 +6,12 @@ import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
 import { QuestionAndAnswer } from '@/components/QuestionAndAnswer';
 import HeroBackgroundImage from '@/images/bg-white-green-light.jpg';
-import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Frequently Asked Questions',
   description: "Find answers to the most frequently asked questions about QC's online training, tuition, and certification courses.",
-  canonical: '/faq',
-});
+  alternates: { canonical: '/faq' },
+};
 
 const FAQPage: FC = () => (
   <>

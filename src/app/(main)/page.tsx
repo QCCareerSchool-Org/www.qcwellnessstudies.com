@@ -17,14 +17,12 @@ import WhyChooseOnlineIcon from '@/images/icon-why-choose-qc-online.svg';
 import WhyChooseProvenIcon from '@/images/icon-why-choose-qc-proven.svg';
 import WhyChooseTrainingIcon from '@/images/icon-why-choose-qc-training.svg';
 import WhyChooseTutorIcon from '@/images/icon-why-choose-qc-tutor-guide.svg';
-import { pageMetadata } from '@/lib/pageMetadata';
 import { qcWellnessStudiesEducationalOrganization } from '@/qcWellnessStudiesEducationalOrganization';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'QC Wellness Studies',
+export const metadata: Metadata = {
   description: 'QC Wellness Studies is the only fully online school for professional wellness training. Whether you want to be a sleep consultant, a professional skincare consultant or an aging in place designer, QC has an online course for your future career!',
-  canonical: '',
-});
+  alternates: { canonical: '/' },
+};
 
 const HomePage: FC = () => (
   <>

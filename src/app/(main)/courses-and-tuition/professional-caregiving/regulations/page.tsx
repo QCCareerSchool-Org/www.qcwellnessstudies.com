@@ -11,13 +11,12 @@ import MedicaidIcon from './icon-medicaid.svg';
 import StateRegulationsIcon from './icon-state-regulations.svg';
 import styles from './regulations.module.scss';
 import { BackgroundImage } from '@/components/BackgroundImage';
-import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Professional Caregiver Regulations',
   description: 'Different states have different regulations for professional caregivers. Before you begin your training, make sure you understand these regulations!',
-  canonical: '/courses-and-tuition/professional-caregiving/regulations',
-});
+  alternates: { canonical: '/courses-and-tuition/professional-caregiving/regulations' },
+};
 
 const RegulationsPage: FC = () => (
   <>

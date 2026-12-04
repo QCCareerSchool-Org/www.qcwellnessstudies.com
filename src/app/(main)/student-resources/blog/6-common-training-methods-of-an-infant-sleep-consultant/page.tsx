@@ -12,17 +12,24 @@ import MomCarryingNewbornImage from './mom-carrying-her-newborn-baby-at-home.jpg
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'The 6 Common Training Methods of an Infant Sleep Consultant',
-  description: "No matter what the level of caregiver involvement or baby fussiness, these six tried and tested training methods can help improve an infant's sleep.",
-  canonical: '/student-resources/blog/6-common-training-methods-of-an-infant-sleep-consultant',
-  image: {
-    src: HeroBackgroundImage.src,
-    alt: 'Loving mom carying of her newborn baby at home',
+const title = 'The 6 Common Training Methods of an Infant Sleep Consultant';
+const description = "No matter what the level of caregiver involvement or baby fussiness, these six tried and tested training methods can help improve an infant's sleep.";
+const canonical = '/student-resources/blog/6-common-training-methods-of-an-infant-sleep-consultant';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HeroBackgroundImage.src, alt: 'Loving mom carying of her newborn baby at home' } ],
   },
-});
+};
 
 const SixCommonTrainingMethodsPage: FC = () => (
   <>

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import type { FC, ReactNode } from 'react';
@@ -27,7 +28,6 @@ import IconAffordable from '@/images/icon-affordable.svg';
 import IconComprehensive from '@/images/icon-comprehensive.svg';
 import IconFlexible from '@/images/icon-flexible.svg';
 import TutorRosaleeImage from '@/images/tutor-rosalee.jpg';
-import { pageMetadata } from '@/lib/pageMetadata';
 
 interface Props {
   price: Price | null;
@@ -36,11 +36,11 @@ interface Props {
   guarantee?: boolean;
 }
 
-export const sleepConsultantMetadata = pageMetadata({
+export const sleepConsultantMetadata: Metadata = {
   title: 'Pediatric Sleep Consultant Course',
   description: "Become a certified professional sleep consultant with QC's online training. QC offers a fully-online sleep consultant course. Get certified faster and launch your own sleep consulting business!",
-  canonical: '/courses-and-tuition/sleep-consultant',
-});
+  alternates: { canonical: '/courses-and-tuition/sleep-consultant' },
+};
 
 const doubleGuarantee = false;
 const courses: CourseCode[] = [ 'sl' ];

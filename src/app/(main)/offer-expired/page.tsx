@@ -7,13 +7,12 @@ import { ChatButton } from './chatButton';
 import OfferExpiredImage from '@/images/offer-expired-tag.svg';
 import { getTelephoneNumber } from '@/lib/functions';
 import { getServerData } from '@/lib/getServerData';
-import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Offer Expired',
   description: 'Your offer has expired, but there may be something else we can do for you. Talk to one of our student advisors.',
-  canonical: '/offer-expired',
-});
+  alternates: { canonical: '/offer-expired' },
+};
 
 const OfferExpiredPage: FC = async () => {
   const { countryCode } = await getServerData();

@@ -9,17 +9,24 @@ import NewbornSleepsToyHareImage from './newborn-baby-sleeps-toy-hare.jpg';
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: '7 Tips for Travelling with a Baby',
-  description: "Following an infant's sleep plan while travelling can be a challenge. A new sleep environment, a change in routine or different eating habits can all impact an infant's sleep. Consider the tips in this tipsheet for travelling with an infant, without disrupting the sleep schedule",
-  canonical: '/student-resources/tipsheets/7-tips-for-travelling-with-a-baby',
-  image: {
-    src: HeroBackgroundImage.src,
-    alt: 'Mother travelling with her child',
+const title = '7 Tips for Travelling with a Baby';
+const description = "Following an infant's sleep plan while travelling can be a challenge. A new sleep environment, a change in routine or different eating habits can all impact an infant's sleep. Consider the tips in this tipsheet for travelling with an infant, without disrupting the sleep schedule";
+const canonical = '/student-resources/tipsheets/7-tips-for-travelling-with-a-baby';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HeroBackgroundImage.src, alt: 'Mother travelling with her child' } ],
   },
-});
+};
 
 const TravellingWithABabyPage: FC = () => (
   <>

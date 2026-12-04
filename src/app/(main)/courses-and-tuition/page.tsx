@@ -8,13 +8,12 @@ import { PriceCard } from '@/components/PriceCard';
 import HeroBackgroundImage from '@/images/bg-white-green-light.jpg';
 import { fetchPrice } from '@/lib/fetchPrice';
 import { getServerData } from '@/lib/getServerData';
-import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Courses & Tuition',
   description: 'QC offers many courses in the wellness industry. Whether you want to become a sleep consultant, skincare consultant, aging in place designer or other wellness professional, you\'ll find your dream career with QC\'s training!',
-  canonical: '/courses-and-tuition',
-});
+  alternates: { canonical: '/courses-and-tuition' },
+};
 
 const CoursesAndTuitionPage: FC = async () => {
   const { countryCode, provinceCode } = await getServerData();

@@ -11,17 +11,24 @@ import WomanManNewbornSleepsImage from './woman-man-look-newborn-boy-sleeps.jpg'
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'Sleep Consultants and Helicopter Parents',
-  description: "Parents are often under a lot of stress when they're facing challenges with an infant's sleep. This stress can easily lead to disagreement and discontent when working with a sleep consultant. Part of a sleep consultant's job is to help parents through stressful situations.",
-  canonical: '/student-resources/blog/working-with-helicopter-parents',
-  image: {
-    src: HeroBackgroundImage.src,
-    alt: 'a mother and baby using a laptop',
+const title = 'Sleep Consultants and Helicopter Parents';
+const description = "Parents are often under a lot of stress when they're facing challenges with an infant's sleep. This stress can easily lead to disagreement and discontent when working with a sleep consultant. Part of a sleep consultant's job is to help parents through stressful situations.";
+const canonical = '/student-resources/blog/working-with-helicopter-parents';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HeroBackgroundImage.src, alt: 'a mother and baby using a laptop' } ],
   },
-});
+};
 
 const HelicopterParentsPage: FC = () => (
   <>

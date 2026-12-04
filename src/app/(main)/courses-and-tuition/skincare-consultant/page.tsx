@@ -29,16 +29,15 @@ import IconFlexible from '@/images/icon-flexible.svg';
 import TutorNathanImage from '@/images/tutor-nathan.jpg';
 import { fetchPrice } from '@/lib/fetchPrice';
 import { getServerData } from '@/lib/getServerData';
-import { pageMetadata } from '@/lib/pageMetadata';
 
 const doubleGuarantee = false;
 const courses: CourseCode[] = [ 'sk' ];
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Skincare Consultant Course',
   description: 'Become a professional skincare consultant with QC\'s interactive online course. Study at your own pace and learn to launch your own skincare business!',
-  canonical: '/courses-and-tuition/skincare-consultant',
-});
+  alternates: { canonical: '/courses-and-tuition/skincare-consultant' },
+};
 
 const Page: FC = async () => {
   const { countryCode, provinceCode } = await getServerData();

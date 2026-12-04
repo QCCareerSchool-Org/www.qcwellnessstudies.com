@@ -8,17 +8,24 @@ import YawningBabyGirlImage from './yawning-baby-girl.jpg';
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'The Different Types of Insurance Recommended for Sleep Consultants',
-  description: 'Learn about the different types of insurance recommended for sleep consultants',
-  canonical: '/student-resources/blog/insurance',
-  image: {
-    src: HeroBackgroundImage.src,
-    alt: 'cute baby boy',
+const title = 'The Different Types of Insurance Recommended for Sleep Consultants';
+const description = 'Learn about the different types of insurance recommended for sleep consultants';
+const canonical = '/student-resources/blog/insurance';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HeroBackgroundImage.src, alt: 'cute baby boy' } ],
   },
-});
+};
 
 const InsurancePage: FC = () => (
   <>

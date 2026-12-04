@@ -10,17 +10,24 @@ import CommunicationSeniorWomanImage from './technology-communication-people-con
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'How to Become a Virtual Sleep Consultant',
-  description: "If you're on the fence about choosing an online course to start your new career, we're here to help! Online learning provides students with lots of advantages. You can choose when and where you study, and how long your study sessions last.",
-  canonical: '/student-resources/blog/how-to-become-a-virtual-sleep-consultant',
-  image: {
-    src: HeroBackgroundImage.src,
-    alt: 'electronic picture frame of family portrait held in hands',
+const title = 'How to Become a Virtual Sleep Consultant';
+const description = "If you're on the fence about choosing an online course to start your new career, we're here to help! Online learning provides students with lots of advantages. You can choose when and where you study, and how long your study sessions last.";
+const canonical = '/student-resources/blog/how-to-become-a-virtual-sleep-consultant';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HeroBackgroundImage.src, alt: 'electronic picture frame of family portrait held in hands' } ],
   },
-});
+};
 
 const VirtualSleepConsultantPage: FC = () => (
   <>

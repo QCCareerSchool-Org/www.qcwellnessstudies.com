@@ -24,16 +24,15 @@ import TutorAlyImage from '@/images/tutor-aly.jpg';
 import TutorSuzanneImage from '@/images/tutor-suzanne.jpg';
 import { fetchPrice } from '@/lib/fetchPrice';
 import { getServerData } from '@/lib/getServerData';
-import { pageMetadata } from '@/lib/pageMetadata';
 
 const doubleGuarantee = false;
 const courses: CourseCode[] = [ 'ic' ];
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Personal Caregiving Course',
   description: 'Become a certified personal caregiver with QC\'s online training. QC offers a fully-online personal caregiving course. Get certified faster and launch your own business!',
-  canonical: '/courses-and-tuition/personal-caregiving',
-});
+  alternates: { canonical: '/courses-and-tuition/personal-caregiving' },
+};
 
 const Page: FC = async () => {
   const { countryCode, provinceCode } = await getServerData();

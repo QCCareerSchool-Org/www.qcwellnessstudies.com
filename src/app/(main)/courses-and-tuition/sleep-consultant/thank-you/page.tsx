@@ -12,14 +12,13 @@ import { SetCookie } from '@/components/setCookie';
 import HeroBackgroundImage from '@/images/bg-white-green-light.jpg';
 import { getServerData } from '@/lib/getServerData';
 import { getThankYouData } from '@/lib/getThankYouData';
-import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata: Metadata = pageMetadata({
+export const metadata: Metadata = {
   title: 'Thank You For Your Interest',
   description: 'More information about the Pediatric Sleep Consultant course',
-  canonical: '/courses-and-tuition/sleep-consultant/thank-you',
-  noIndex: true,
-});
+  alternates: { canonical: '/courses-and-tuition/sleep-consultant/thank-you' },
+  robots: { index: false },
+};
 
 const Page: FC<PageProps<'/courses-and-tuition/sleep-consultant/thank-you'>> = async props => {
   const { emailAddress, lead, jwt, recent } = await getThankYouData(await getServerData(props.searchParams));

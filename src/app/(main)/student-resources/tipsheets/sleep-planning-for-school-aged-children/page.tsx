@@ -10,17 +10,24 @@ import Mom5YearOldImage from './mom-newborn-five-year-old.jpg';
 import { Back } from '../../Back';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
-import { pageMetadata } from '@/lib/pageMetadata';
+import { openGraphDefaults } from '@/lib/metadataDefaults';
 
-export const metadata: Metadata = pageMetadata({
-  title: 'Sleep Planning for School-Aged Children',
-  description: 'Many parents find it difficult to manage sleep schedules for multiple children. However, many of the tricks that help infants get restful sleep will benefit school-aged children as well! Preschoolers aged 3 to 5 years need 10 to 13 hours of sleep, including daytime naps. Grade school children aged 6 to 12 years need 9 to 12 hours of sleep per night. Follow these tips to help all children in the house get restful sleep.',
-  canonical: '/student-resources/tipsheets/sleep-planning-for-school-aged-children',
-  image: {
-    src: HeroBackgroundImage.src,
-    alt: 'boy lying on bed',
+const title = 'Sleep Planning for School-Aged Children';
+const description = 'Many parents find it difficult to manage sleep schedules for multiple children. However, many of the tricks that help infants get restful sleep will benefit school-aged children as well! Preschoolers aged 3 to 5 years need 10 to 13 hours of sleep, including daytime naps. Grade school children aged 6 to 12 years need 9 to 12 hours of sleep per night. Follow these tips to help all children in the house get restful sleep.';
+const canonical = '/student-resources/tipsheets/sleep-planning-for-school-aged-children';
+
+export const metadata: Metadata = {
+  title,
+  description,
+  alternates: { canonical },
+  openGraph: {
+    ...openGraphDefaults,
+    url: canonical,
+    title,
+    description,
+    images: [ { url: HeroBackgroundImage.src, alt: 'boy lying on bed' } ],
   },
-});
+};
 
 const SchoolAgedChildrenPage: FC = () => (
   <>
