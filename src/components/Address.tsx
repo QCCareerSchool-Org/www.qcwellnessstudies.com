@@ -1,3 +1,5 @@
+'use client';
+
 import type { ReactElement } from 'react';
 
 import { useLocation } from '@/hooks/useLocation';

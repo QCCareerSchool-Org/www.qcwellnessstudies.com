@@ -1,10 +1,7 @@
-// import { usePathname } from 'next/navigation';
-import { useRouter } from 'next/router';
+import { usePathname } from 'next/navigation';
 
 export const useOrigin = (): string | undefined => {
-  // const path = usePathname();
-  const router = useRouter();
-  const path = router.asPath.split('?')[0];
+  const path = usePathname();
 
   if (typeof window === 'undefined') {
     return path;

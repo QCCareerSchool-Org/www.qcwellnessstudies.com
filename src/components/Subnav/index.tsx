@@ -1,3 +1,5 @@
+'use client';
+
 import Link from 'next/link';
 import type { FC } from 'react';
 import { useId } from 'react';
@@ -21,7 +23,7 @@ export const Subnav: FC<Props> = ({ heading, items }) => {
       <div className="container">
         <Navbar variant="light" expand="md" bg="light" className="subnav">
           <Navbar.Brand>
-            <Link href="#" className={`brandLink ${styles.link}`}>{heading}</Link>
+            <Link href="#" className={styles.link}>{heading}</Link>
           </Navbar.Brand>
           <Navbar.Toggle aria-controls={`${uniqueId}-navbar-nav`} />
           <Navbar.Collapse id={`${uniqueId}-navbar-nav`}>
@@ -29,9 +31,6 @@ export const Subnav: FC<Props> = ({ heading, items }) => {
               {items.map((item, i) => <Nav.Link href={item.url} key={i}>{item.name}</Nav.Link>)}
             </Nav>
           </Navbar.Collapse>
-          <style jsx>{`
-        .brandLink{color:inherit !important;text-decoration:none !important}
-      `}</style>
         </Navbar>
       </div>
     </div>

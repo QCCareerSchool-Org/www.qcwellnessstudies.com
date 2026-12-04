@@ -1,0 +1,4 @@
+/* only the hero section can be the first section among its siblings */
+.heroSection:first-of-type {
+  padding-top: 105px;
+}

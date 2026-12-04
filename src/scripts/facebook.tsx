@@ -1,8 +1,10 @@
+import Script from 'next/script';
 import type { FC } from 'react';
 
 import type { UserValues } from '@/domain/userValues';
 import type { InitParams } from '@/lib/fbq';
 import { normalizeCity, normalizeEmailAddress, normalizeName, normalizeState, normalizeTelephoneNumber } from '@/lib/hash';
+import { safeJSON } from '@/lib/safeJSON';
 
 interface Props {
   id: string;
@@ -11,7 +13,7 @@ interface Props {
 
 export const Facebook: FC<Props> = ({ id, userValues }) => (
   <>
-    <script id="facebook" dangerouslySetInnerHTML={{ __html: getScript(id, userValues) }} />
+    <Script id="facebook" dangerouslySetInnerHTML={{ __html: getScript(id, userValues) }} />
     <noscript dangerouslySetInnerHTML={{ __html: `<img height="1" width="1" style="display:none" src="https://www.facebook.com/tr?id=${encodeURIComponent(id)}&ev=PageView&noscript=1" alt="" />` }} />
   </>
 );
@@ -49,7 +51,7 @@ n.queue=[];t=b.createElement(e);t.async=!0;
 t.src=v;s=b.getElementsByTagName(e)[0];
 s.parentNode.insertBefore(t,s)}(window, document,'script',
 'https://connect.facebook.net/en_US/fbevents.js');
-fbq('init', \`${id.replace(/`/ug, '\\`')}\`, ${JSON.stringify(params)});
+fbq('init', ${safeJSON(id)}, ${safeJSON(params)});
 fbq('track', 'PageView');
 `;
 };

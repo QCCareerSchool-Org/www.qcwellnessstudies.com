@@ -17,7 +17,7 @@ export interface InitParams {
 
 interface FBQ {
   (action: 'init', pixelId: string, params?: InitParams): void;
-  (action: 'track', type: 'Lead', params?: Record<never, string>, options?: Options): void;
+  (action: 'track', type: 'Lead', params?: Record<string, never>, options?: Options): void;
   (action: 'track', type: 'PageView', params?: { page_url?: string }, options?: Options): void;
   (action: 'track', type: 'Purchase', params: { value: number; currency: string }, options: Options): void;
 }
