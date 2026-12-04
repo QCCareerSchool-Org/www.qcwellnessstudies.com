@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
@@ -20,7 +21,7 @@ const brevoListId = 24;
 const brevoEmailTemplateId = 59;
 const courses = [ 'fc' ];
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Get a Caregiver Course Preview',
   description: 'If you\'re interested in becoming a caregiver, get a preview of QC\'s Caregiver certifiation course here!',
   canonical: '/courses-and-tuition/professional-caregiving/get-a-preview',

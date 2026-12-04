@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import type { FC } from 'react';
 
@@ -13,7 +14,7 @@ import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: '10 Tips for Creating the Ideal Sleep Environment',
   description: "A suitable sleep environment is essential to help babies and young children get a good night's rest. Follow these universal tips to create healthy sleep environments for babies and infants.",
   canonical: '/student-resources/tipsheets/10-tips-for-creating-the-ideal-sleep-environment',

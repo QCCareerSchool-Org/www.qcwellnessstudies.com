@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -33,7 +34,7 @@ import { pageMetadata } from '@/lib/pageMetadata';
 
 const courses: CourseCode[] = [ 'fc' ];
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Professional Caregiver Course Preview',
   description: 'Preview the online professional caregiver course offered by QC. Read a detailed course overview, sample some assignments, meet your tutors, and more!',
   canonical: '/courses-and-tuition/professional-caregiving/preview',

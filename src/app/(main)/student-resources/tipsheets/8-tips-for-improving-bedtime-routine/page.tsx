@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import type { FC } from 'react';
 
@@ -11,7 +12,7 @@ import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: '8 Tips for Improving the Bedtime Routine',
   description: 'The bedtime routine should prepare an infant or child for sleep. The following tips can help you develop an effective routine to encourage a good sleep and a positive experience for everyone.',
   canonical: '/student-resources/tipsheets/8-tips-for-improving-bedtime-routine',

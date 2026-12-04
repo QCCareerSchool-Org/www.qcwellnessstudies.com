@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -19,7 +20,7 @@ import WhyChooseTutorIcon from '@/images/icon-why-choose-qc-tutor-guide.svg';
 import { pageMetadata } from '@/lib/pageMetadata';
 import { qcWellnessStudiesEducationalOrganization } from '@/qcWellnessStudiesEducationalOrganization';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'QC Wellness Studies',
   description: 'QC Wellness Studies is the only fully online school for professional wellness training. Whether you want to be a sleep consultant, a professional skincare consultant or an aging in place designer, QC has an online course for your future career!',
   canonical: '',

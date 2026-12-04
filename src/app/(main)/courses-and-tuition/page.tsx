@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { FC } from 'react';
 
@@ -9,7 +10,7 @@ import { fetchPrice } from '@/lib/fetchPrice';
 import { getServerData } from '@/lib/getServerData';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Courses & Tuition',
   description: 'QC offers many courses in the wellness industry. Whether you want to become a sleep consultant, skincare consultant, aging in place designer or other wellness professional, you\'ll find your dream career with QC\'s training!',
   canonical: '/courses-and-tuition',

@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import type { FC } from 'react';
@@ -10,7 +11,7 @@ import HowItWorksIllustrationImage from '@/images/how-it-works-illustration.svg'
 import HowItWorksImage from '@/images/how-it-works.svg';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'How Online Learning Works',
   description: "Discover how QC's online learning system will help you become a fully certified wellness professional from the comfort of home!",
   canonical: '/how-it-works',

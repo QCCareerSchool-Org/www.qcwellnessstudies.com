@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import type { FC } from 'react';
 
@@ -11,7 +12,7 @@ import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Seasonally Dressing a Baby for Sleep Time',
   description: "Temperature can have a significant affect on a baby's quality and quantity of sleep. While the bedroom itself should be kept a comfortable temperature between 68°F to 70°F, you can also help a baby sleep through the night by providing appropriate sleepwear for each season.",
   canonical: '/student-resources/tipsheets/seasonally-dressing-a-baby-for-sleep-time',

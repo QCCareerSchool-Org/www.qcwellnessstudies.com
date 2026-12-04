@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { FC } from 'react';
@@ -12,7 +13,7 @@ import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Can an Online Course Prepare You for a Sleep Consultant Career?',
   description: "If you're on the fence about choosing an online course to start your new career, we're here to help! Online learning provides students with lots of advantages. You can choose when and where you study, and how long your study sessions last.",
   canonical: '/student-resources/blog/can-an-online-course-prepare-you-for-a-sleep-consultant-career',

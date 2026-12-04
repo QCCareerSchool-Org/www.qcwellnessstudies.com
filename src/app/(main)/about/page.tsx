@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -14,7 +15,7 @@ import MakeupLogo from '@/images/logo-makeup.svg';
 import PetLogo from '@/images/logo-pet.svg';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'About QC',
   description: "QC Wellness Studies is a faculty of QC Career School. With over 35 years in distance education and an A+ rating from the BBB, you're enrolling in a school you can trust!",
   canonical: '/about',

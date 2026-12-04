@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { FC } from 'react';
@@ -12,7 +13,7 @@ import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Baby Sign Language for Beginners: When (and How) to Start',
   description: 'Baby sign language can prove to be a useful tool to recommend to your clients!',
   canonical: '/student-resources/blog/baby-sign-language-for-beginners',

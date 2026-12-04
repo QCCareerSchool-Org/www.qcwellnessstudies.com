@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import type { FC } from 'react';
 
@@ -10,7 +11,7 @@ import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: '7 Tips for Travelling with a Baby',
   description: "Following an infant's sleep plan while travelling can be a challenge. A new sleep environment, a change in routine or different eating habits can all impact an infant's sleep. Consider the tips in this tipsheet for travelling with an infant, without disrupting the sleep schedule",
   canonical: '/student-resources/tipsheets/7-tips-for-travelling-with-a-baby',

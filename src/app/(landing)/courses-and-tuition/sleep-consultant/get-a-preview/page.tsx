@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import { headers } from 'next/headers';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
@@ -21,7 +22,7 @@ import { getParam } from '@/lib/getParam';
 import { getServerData } from '@/lib/getServerData';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Pediatric Sleep Consultant Course Preview',
   description: "If you're interested in becoming a professional sleep consultant, get a preview of QC's sleep consultant certification course here!",
   canonical: '/courses-and-tuition/sleep-consultant/get-a-preview',

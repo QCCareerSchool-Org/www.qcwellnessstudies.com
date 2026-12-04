@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import type { FC } from 'react';
@@ -31,7 +32,7 @@ import { pageMetadata } from '@/lib/pageMetadata';
 const doubleGuarantee = false;
 const courses: CourseCode[] = [ 'ap' ];
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Aging in Place Course',
   description: 'Become a professional Aging in Place Designer with QC\'s interactive online course. Study at your own pace and learn to launch your own business!',
   canonical: '/courses-and-tuition/aging-in-place',

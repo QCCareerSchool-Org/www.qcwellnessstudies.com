@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { FC } from 'react';
 
@@ -14,7 +15,7 @@ import { EnrollmentSection } from '@/components/EnrollmentSection';
 import HeroBackgroundImage from '@/images/home-hero-bg.jpg';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'QC Student Resources',
   description: 'As a student of QC Wellness Studies, you have countless resources to help you succeed in your Sleep Consulting course. Read the featured articles and tipsheets in this page for up-to-date advice for sleep consultants.',
   canonical: '/student-resources',

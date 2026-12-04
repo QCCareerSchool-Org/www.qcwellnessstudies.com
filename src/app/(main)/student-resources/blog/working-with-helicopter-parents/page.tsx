@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { FC } from 'react';
@@ -12,7 +13,7 @@ import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Sleep Consultants and Helicopter Parents',
   description: "Parents are often under a lot of stress when they're facing challenges with an infant's sleep. This stress can easily lead to disagreement and discontent when working with a sleep consultant. Part of a sleep consultant's job is to help parents through stressful situations.",
   canonical: '/student-resources/blog/working-with-helicopter-parents',

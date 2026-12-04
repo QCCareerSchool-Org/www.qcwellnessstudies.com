@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import type { FC } from 'react';
 
@@ -11,7 +12,7 @@ import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Sleep Planning for School-Aged Children',
   description: 'Many parents find it difficult to manage sleep schedules for multiple children. However, many of the tricks that help infants get restful sleep will benefit school-aged children as well! Preschoolers aged 3 to 5 years need 10 to 13 hours of sleep, including daytime naps. Grade school children aged 6 to 12 years need 9 to 12 hours of sleep per night. Follow these tips to help all children in the house get restful sleep.',
   canonical: '/student-resources/tipsheets/sleep-planning-for-school-aged-children',

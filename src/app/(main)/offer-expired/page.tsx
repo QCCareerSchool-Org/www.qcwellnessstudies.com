@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import type { FC } from 'react';
@@ -8,7 +9,7 @@ import { getTelephoneNumber } from '@/lib/functions';
 import { getServerData } from '@/lib/getServerData';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Offer Expired',
   description: 'Your offer has expired, but there may be something else we can do for you. Talk to one of our student advisors.',
   canonical: '/offer-expired',

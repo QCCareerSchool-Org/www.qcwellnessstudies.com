@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { FC } from 'react';
 
 import { Content, sleepConsultantMetadata } from '@/app/(main)/courses-and-tuition/sleep-consultant/content';
@@ -7,7 +8,7 @@ import type { CourseCode } from '@/domain/courseCode';
 import { fetchPrice } from '@/lib/fetchPrice';
 import { getServerData } from '@/lib/getServerData';
 
-export const metadata = sleepConsultantMetadata;
+export const metadata: Metadata = sleepConsultantMetadata;
 
 const courses: CourseCode[] = [ 'sl' ];
 

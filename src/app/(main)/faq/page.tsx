@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Link from 'next/link';
 import type { FC } from 'react';
 
@@ -7,7 +8,7 @@ import { QuestionAndAnswer } from '@/components/QuestionAndAnswer';
 import HeroBackgroundImage from '@/images/bg-white-green-light.jpg';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Frequently Asked Questions',
   description: "Find answers to the most frequently asked questions about QC's online training, tuition, and certification courses.",
   canonical: '/faq',

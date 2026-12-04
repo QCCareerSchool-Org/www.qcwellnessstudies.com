@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { FC } from 'react';
@@ -12,7 +13,7 @@ import { getServerData } from '@/lib/getServerData';
 import { getThankYouData } from '@/lib/getThankYouData';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Thank You For Your Interest',
   description: 'More information about the Caregiver course',
   canonical: '/courses-and-tuition/professional-caregiving/thank-you',

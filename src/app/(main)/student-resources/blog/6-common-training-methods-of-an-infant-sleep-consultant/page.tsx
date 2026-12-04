@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { FC } from 'react';
@@ -13,7 +14,7 @@ import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'The 6 Common Training Methods of an Infant Sleep Consultant',
   description: "No matter what the level of caregiver involvement or baby fussiness, these six tried and tested training methods can help improve an infant's sleep.",
   canonical: '/student-resources/blog/6-common-training-methods-of-an-infant-sleep-consultant',

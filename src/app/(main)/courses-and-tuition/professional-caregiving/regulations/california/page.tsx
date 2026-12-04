@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import type { FC } from 'react';
@@ -10,7 +11,7 @@ import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Professional Caregiver Regulations - By State - California',
   description: 'Different states have different regulations for professional caregivers. Before you begin your training, make sure you understand the regulations in California!',
   canonical: '/courses-and-tuition/professional-caregiving/regulations/california',

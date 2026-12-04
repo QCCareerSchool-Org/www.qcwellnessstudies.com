@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import Image from 'next/image';
 import Link from 'next/link';
 import type { FC } from 'react';
@@ -11,7 +12,7 @@ import { BackgroundImage } from '@/components/BackgroundImage';
 import { EnrollmentSection } from '@/components/EnrollmentSection';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Learning & Working as a Sleep Consultant During COVID-19',
   description: 'See how you can earn your certification and run your very own sleep consulting business safely during COVID-19',
   canonical: '/student-resources/blog/working-during-covid',

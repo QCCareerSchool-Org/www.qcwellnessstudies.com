@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -34,7 +35,7 @@ import { pageMetadata } from '@/lib/pageMetadata';
 const doubleGuarantee = false;
 const courses: CourseCode[] = [ 'fc' ];
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Caregiver Course',
   description: 'Become a certified professional caregiver with QC\'s online training. QC offers a fully-online caregiver course. Get certified faster and launch your own business!',
   canonical: '/courses-and-tuition/professional-caregiving',

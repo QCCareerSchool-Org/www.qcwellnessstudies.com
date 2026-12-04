@@ -1,3 +1,4 @@
+import type { Metadata } from 'next';
 import type { StaticImageData } from 'next/image';
 import Image from 'next/image';
 import Link from 'next/link';
@@ -12,7 +13,7 @@ import styles from './regulations.module.scss';
 import { BackgroundImage } from '@/components/BackgroundImage';
 import { pageMetadata } from '@/lib/pageMetadata';
 
-export const metadata = pageMetadata({
+export const metadata: Metadata = pageMetadata({
   title: 'Professional Caregiver Regulations',
   description: 'Different states have different regulations for professional caregivers. Before you begin your training, make sure you understand these regulations!',
   canonical: '/courses-and-tuition/professional-caregiving/regulations',
