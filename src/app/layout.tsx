@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 };
 
 const RootLayout: FC<PropsWithChildren> = async ({ children }) => {
-  const { clientIp, userValues: storedUserValues } = await getServerData();
+  const { userValues: storedUserValues } = await getServerData();
   const userValues = storedUserValues ?? undefined;
 
   return (
@@ -44,7 +44,7 @@ const RootLayout: FC<PropsWithChildren> = async ({ children }) => {
         <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:300,400,700|Playfair+Display:400,700,900" />
       </head>
       <body className="d-flex flex-column h-100">
-        <Provider userValues={userValues} clientIp={clientIp}>
+        <Provider userValues={userValues}>
           {children}
         </Provider>
         <OptInMonster />

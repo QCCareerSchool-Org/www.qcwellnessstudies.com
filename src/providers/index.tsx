@@ -1,5 +1,4 @@
 import { CaptchaProvider } from './CaptchaProvider';
-import { IPProvider } from './ipProvider';
 import { LocationProvider } from './LocationProvider';
 import { ScreenWidthProvider } from './ScreenWidthProvider';
 import { ScrollPositionProvider } from './ScrollPositionProvider';
@@ -10,21 +9,18 @@ const reCaptchaKey = process.env.NEXT_PUBLIC_RECAPTCHA_KEY;
 
 interface Props {
   userValues?: UserValues;
-  clientIp: string | null;
 }
 
-export const Provider: React.FC<React.PropsWithChildren<Props>> = ({ children, userValues, clientIp }) => (
+export const Provider: React.FC<React.PropsWithChildren<Props>> = ({ children, userValues }) => (
   <UserValuesProvider {...userValues}>
-    <IPProvider clientIp={clientIp}>
-      <LocationProvider>
-        <ScreenWidthProvider>
-          <ScrollPositionProvider>
-            <CaptchaProvider reCaptchaKey={reCaptchaKey}>
-              {children}
-            </CaptchaProvider>
-          </ScrollPositionProvider>
-        </ScreenWidthProvider>
-      </LocationProvider>
-    </IPProvider>
+    <LocationProvider>
+      <ScreenWidthProvider>
+        <ScrollPositionProvider>
+          <CaptchaProvider reCaptchaKey={reCaptchaKey}>
+            {children}
+          </CaptchaProvider>
+        </ScrollPositionProvider>
+      </ScreenWidthProvider>
+    </LocationProvider>
   </UserValuesProvider>
 );

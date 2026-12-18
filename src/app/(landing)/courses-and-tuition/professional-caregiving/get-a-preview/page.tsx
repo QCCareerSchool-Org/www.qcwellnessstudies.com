@@ -14,6 +14,7 @@ import IconAffordable from '@/images/icon-affordable.svg';
 import IconComprehensive from '@/images/icon-comprehensive.svg';
 import FCGPCertificationImage from '@/images/icon-fcgp.png';
 import IconFlexible from '@/images/icon-flexible.svg';
+import { getAdClick } from '@/lib/getAdClick';
 import { getParam } from '@/lib/getParam';
 
 const brevoListId = 24;
@@ -28,6 +29,7 @@ export const metadata: Metadata = {
 
 const Page: FC<PageProps<'/courses-and-tuition/professional-caregiving/get-a-preview'>> = async props => {
   const searchParams = await props.searchParams;
+  const { gclid, gbraid, wbraid, msclkid, sessionAttributes } = await getAdClick(props.searchParams);
   const referrer = (await headers()).get('referer');
 
   return (
@@ -51,8 +53,11 @@ const Page: FC<PageProps<'/courses-and-tuition/professional-caregiving/get-a-pre
                     successLocation={`${process.env.NEXT_PUBLIC_HOST ?? 'https://www.qcwellnessstudies.com'}/courses-and-tuition/professional-caregiving/thank-you`}
                     listId={brevoListId}
                     emailTemplateId={brevoEmailTemplateId}
-                    gclid={getParam(searchParams.gclid)}
-                    msclkid={getParam(searchParams.msclkid)}
+                    gclid={gclid}
+                    gbraid={gbraid}
+                    wbraid={wbraid}
+                    msclkid={msclkid}
+                    sessionAttributes={sessionAttributes}
                     utmSource={getParam(searchParams.utm_source)}
                     utmMedium={getParam(searchParams.utm_medium)}
                     utmCampaign={getParam(searchParams.utm_campaign)}
