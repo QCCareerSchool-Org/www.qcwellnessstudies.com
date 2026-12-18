@@ -1,6 +1,6 @@
 {
   "name": "www.qcwellnessstudies.com",
-  "version": "1.44.2",
+  "version": "1.44.3",
   "description": "",
   "main": "index.js",
   "scripts": {
@@ -21,11 +21,11 @@
     "generic-result-type": "^2.3.0",
     "jose": "^6.2.12",
     "libphonenumber-js": "^1.13.18",
-    "next": "16.4.5",
+    "next": "^16.5.3",
     "qs": "^6.16.1",
-    "react": "19.3.1",
+    "react": "^19.3.1",
     "react-bootstrap": "^2.10.10",
-    "react-dom": "19.3.1",
+    "react-dom": "^19.3.1",
     "react-google-recaptcha-v3": "^1.11.0",
     "react-icons": "^5.7.0",
     "react-phone-number-input": "^3.4.18",

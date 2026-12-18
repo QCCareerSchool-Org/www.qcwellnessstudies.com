@@ -18,6 +18,7 @@ import CertificationImage from '@/images/certification-pscp.png';
 import IconComprehensive from '@/images/icon-comprehensive.svg';
 import IconFlexible from '@/images/icon-flexible.svg';
 import IconTutor from '@/images/icon-tutor.svg';
+import { getAdClick } from '@/lib/getAdClick';
 import { getParam } from '@/lib/getParam';
 import { getServerData } from '@/lib/getServerData';
 
@@ -31,8 +32,7 @@ const courses = [ 'sl' ];
 
 const Page: FC<PageProps<'/courses-and-tuition/sleep-consultant/get-a-preview'>> = async props => {
   const searchParams = await props.searchParams;
-  const gclid = getParam(searchParams.gclid);
-  const msclkid = getParam(searchParams.msclkid);
+  const { gclid, gbraid, wbraid, msclkid, sessionAttributes } = await getAdClick(props.searchParams);
   const utmSource = getParam(searchParams.utm_source);
   const utmMedium = getParam(searchParams.utm_medium);
   const utmCampaign = getParam(searchParams.utm_campaign);
@@ -63,7 +63,10 @@ const Page: FC<PageProps<'/courses-and-tuition/sleep-consultant/get-a-preview'>>
                     requiredIds={[ 61n ]}
                     optionalIds={[ 58n ]}
                     gclid={gclid}
+                    gbraid={gbraid}
+                    wbraid={wbraid}
                     msclkid={msclkid}
+                    sessionAttributes={sessionAttributes}
                     utmSource={utmSource}
                     utmMedium={utmMedium}
                     utmCampaign={utmCampaign}
